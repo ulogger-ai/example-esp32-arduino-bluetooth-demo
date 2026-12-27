@@ -1,0 +1,17 @@
+# --- Project Specific ---
+private.pem.key
+certificate.pem.crt
+output.bin
+coredump_*.bin
+ulogger-upload*
+
+# --- Build Artifacts ---
+build/
+
+# --- Python ---
+__pycache__/
+.venv/
+
+# --- OS Specific ---
+.DS_Store
+Thumbs.db
