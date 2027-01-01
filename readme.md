@@ -80,10 +80,13 @@ pip install -r requirements.txt
 
 1. Select your board under **Tools > Board > esp32**, for example **ESP32 Dev Module**, and its serial port.
 2. Leave **Tools > Partition Scheme** at **Default 4MB with spiffs**. The sketch brings its own `partitions.csv`, which replaces the layout but keeps the same space for the application.
-3. Click **Sketch > Export Compiled Binary**. This builds the sketch and saves the `.elf` file that step 7 needs under `uLoggerBluetoothDemo/build/`.
-4. Click **Upload**, then open the serial monitor at 115200 baud.
+3. Set the other **Tools** options your board needs now, before you build:
+   - If the board has run other firmware before, set **Erase All Flash Before Sketch Upload** to **Enabled** for the first upload. Otherwise whatever the old firmware left in the log partition is uploaded as if it were log data.
+   - Some boards and USB cables do not work at the default upload speed of 921600. If the upload fails with `A fatal error occurred: Unable to verify flash chip connection`, set **Upload Speed** to **115200**.
+4. Click **Sketch > Export Compiled Binary**. This builds the sketch and saves the `.elf` file that step 7 needs under `uLoggerBluetoothDemo/build/`.
+5. Click **Upload**, then open the serial monitor at 115200 baud.
 
-If the board has run other firmware before, set **Tools > Erase All Flash Before Sketch Upload** to **Enabled** for the first upload. Otherwise whatever the old firmware left in the log partition is uploaded as if it were log data.
+Upload puts the build you exported on the board only when nothing has changed since the export. After you edit the sketch or change any **Tools** option, including the two above, the IDE builds again on the next upload, and that build no longer matches the exported `.elf` file. Click **Sketch > Export Compiled Binary** again before you upload, and repeat step 7.
 
 ### arduino-cli
 
@@ -93,7 +96,7 @@ arduino-cli upload --fqbn esp32:esp32:esp32 -p <serial_port> uLoggerBluetoothDem
 arduino-cli monitor -p <serial_port> --config 115200
 ```
 
-Use `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3` or `esp32:esp32:esp32c6` for the other chips. For the first upload to a board that has run other firmware, add `--board-options EraseFlash=all` to the upload command.
+Use `esp32:esp32:esp32s3`, `esp32:esp32:esp32c3` or `esp32:esp32:esp32c6` for the other chips. For the first upload to a board that has run other firmware, add `--board-options EraseFlash=all` to the upload command. If the upload fails with `A fatal error occurred: Unable to verify flash chip connection`, add `--board-options UploadSpeed=115200` to it. To set both, separate them with a comma: `--board-options EraseFlash=all,UploadSpeed=115200`.
 
 The serial monitor shows the same log messages the sketch sends to uLogger.
 
@@ -138,7 +141,8 @@ Now that you have successfully published logs into uLogger Cloud, lets review ho
 
 Let's move on to see more detailed logging.
 1. Click on the Debug Logs on the left navigation. You should see at least one error message in the list. Click error text to expand the log message.
-2. Click on the device address of your specific device to open the log history for that specific device. You should now see several logs captured prior to the error message and the crash.
+2. Click on the device address in the expanded entry. This opens the Device page for your device.
+3. Click **Device Logs** on that page to open the log history for that specific device. You should now see several logs captured prior to the error message and the crash.
 
 ---
 
